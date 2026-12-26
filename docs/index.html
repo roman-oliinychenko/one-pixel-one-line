@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One pixel. One line of code.</title>
+<meta name="description" content="Doom, Apollo 11, Git, PostgreSQL and Linux drawn to scale: every pixel is one real line of source code.">
+<meta name="theme-color" content="#0a0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One pixel. One line of code.">
+<meta property="og:description" content="Doom, Apollo 11, Git, PostgreSQL and Linux drawn to scale. Scroll down and see how long Linux is.">
+<meta property="og:image" content="https://roman-oliinychenko.github.io/one-pixel-one-line/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="jump" href="#scale">Skip the long scroll</a>
+<main id="page">
+  <header>
+    <h1>One pixel.<br>One line of code.</h1>
+    <p class="lead">Every pixel below is a real line from a real program. Six programs, one scale, from 219 lines to 41 million. Keep scrolling.</p>
+    <p class="key"><span><i class="k2"></i>code</span><span><i class="k1"></i>comment</span><span><i class="k0"></i>blank line</span><span>A new color is a new folder.</span></p>
+  </header>
+  <noscript><p class="lead">This page draws itself with JavaScript. The numbers are in <a href="lines.csv">lines.csv</a>.</p></noscript>
+  <div id="programs"></div>
+
+  <section id="scale" tabindex="-1">
+    <h2>All of them at one scale</h2>
+    <p>Here the area shows the size. left-pad is too small to see.</p>
+    <div id="squares"></div>
+  </section>
+
+  <section id="yours">
+    <h2>And your code?</h2>
+    <p>Type the number of lines. It stays in your browser, unless you share the link.</p>
+    <form id="form"><label for="lines">Lines of code</label><div class="field"><input id="lines" name="lines" inputmode="text" autocomplete="off" placeholder="400,000" aria-describedby="answer"><button type="button" id="copy" hidden>Copy link</button></div></form>
+    <p id="answer" aria-live="polite"></p>
+    <div id="compare" aria-hidden="true"></div>
+    <details><summary>How do I count it?</summary>
+      <p>Run this in your project, with the file types you use. It counts every line of the files that Git tracks, comments and blank lines included, the same way as this page.</p>
+      <pre><code>git grep -Ic '' -- '*.ts' '*.js' '*.py' | awk -F: '{n+=$NF} END {print n}'</code></pre></details>
+  </section>
+
+  <section id="notes">
+    <h2>Size is not quality</h2>
+    <p>A bigger number is not a better program. Deleting code is often the best work of the week. This page shows how much there is, nothing more.</p>
+    <h3>How it was counted</h3>
+    <p>Every line of every source file at one fixed version, comments and blank lines included. Text documents, build files, data files and pictures are left out. Scripts kept in a documentation folder still count. The rule is the same for all six, and a second count with a different tool gave the same totals. Other counts of Linux differ because they include other files.</p>
+    <p>Apollo 11 is two programs: one for the command module, one for the lunar module. The split into code and comments is a simple reading of each line, so treat it as an estimate.</p>
+    <p><a href="lines.csv">All numbers, folder by folder</a> · <a href="https://github.com/roman-oliinychenko/one-pixel-one-line">The script and the page</a></p>
+    <p class="by">Made by <a href="https://github.com/roman-oliinychenko">Roman Oliinychenko</a>. I am not an engineer. I run <a href="https://newwavedevs.com">a company of engineers</a> and build my own tools with Claude Code.</p>
+  </section>
+</main>
+<div id="hud" hidden><div class="in"><div class="where"><b id="h-name"></b><span id="h-folder"></span></div><div class="count"><b id="h-line"></b><span id="h-apollo"></span></div><button id="skip" type="button" aria-label="Skip to the end">Skip<span> to the end</span></button></div><i id="h-bar"></i></div>
+<script src="page.js"></script>
+</body>
+</html>
